@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe Restaurant - Nigerian Business Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #09090b;
+            color: #fafafa;
+        }
+
+        .title-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .fade-in-delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .fade-in-delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+        .menu-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            border-left-color: #d4af37;
+            transform: translateX(8px);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .decorative-line {
+            position: relative;
+            display: inline-block;
+        }
+
+        .decorative-line::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, transparent);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.1);
+        }
+
+        #mobileMenu {
+            display: none;
+        }
+
+        #mobileMenu.open {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-zinc-950/95 backdrop-blur-md z-50 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <h1 class="title-font text-2xl font-bold">Breathe Restaurant</h1>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8">
+                    <a href="#home" class="text-sm uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Home</a>
+                    <a href="#about" class="text-sm uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">About</a>
+                    <a href="#menu" class="text-sm uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Menu</a>
+                    <a href="#gallery" class="text-sm uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Gallery</a>
+                    <a href="#contact" class="text-sm uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMenu()" class="md:hidden text-zinc-100">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden mobile-menu fixed top-16 right-0 w-64 h-screen bg-zinc-900 border-l border-zinc-800">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#home" onclick="toggleMenu()" class="text-lg uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Home</a>
+                <a href="#about" onclick="toggleMenu()" class="text-lg uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">About</a>
+                <a href="#menu" onclick="toggleMenu()" class="text-lg uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Menu</a>
+                <a href="#gallery" onclick="toggleMenu()" class="text-lg uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Gallery</a>
+                <a href="#contact" onclick="toggleMenu()" class="text-lg uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center px-4 pt-16">
+        <div class="text-center max-w-4xl">
+            <h2 class="title-font text-5xl sm:text-7xl md:text-8xl font-bold mb-6 fade-in">
+                Breathe Restaurant
+            </h2>
+            <p class="text-xl sm:text-2xl text-zinc-400 mb-8 fade-in-delay-1">
+                Authentic Nigerian Cuisine & Continental Dishes
+            </p>
+            <p class="text-lg text-zinc-500 mb-12 max-w-2xl mx-auto fade-in-delay-2">
+                Experience the finest blend of traditional Nigerian flavors and international cuisine in the heart of Enugu.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-delay-3">
+                <a href="https://wa.me/2349058150220?text=Hi! I'd like to make a reservation" 
+                   target="_blank"
+                   class="bg-amber-600 hover:bg-amber-700 text-zinc-950 font-semibold px-8 py-4 rounded-lg transition-all inline-flex items-center justify-center gap-2">
+                    📱 Book on WhatsApp
+                </a>
+                <a href="#menu" class="border-2 border-zinc-700 hover:border-amber-600 text-zinc-100 font-semibold px-8 py-4 rounded-lg transition-all">
+                    View Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-zinc-900">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="title-font text-4xl sm:text-5xl font-bold mb-8 decorative-line">
+                About Us
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div>
+                    <p class="text-zinc-400 leading-relaxed mb-6">
+                        Experience the finest blend of traditional Nigerian flavors and international cuisine in the heart of Enugu. Fresh ingredients, skilled chefs, and a warm atmosphere.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed">
+                        We pride ourselves on using only the freshest ingredients, prepared by our skilled chefs who bring years of culinary expertise.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="contact-card p-6 rounded-lg">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-amber-500">🕐</span>
+                            <h4 class="font-semibold">Opening Hours</h4>
+                        </div>
+                        <p class="text-zinc-400">Mon-Sun: 10:00 AM - 2:00 AM</p>
+                    </div>
+                    <div class="contact-card p-6 rounded-lg">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-amber-500">📍</span>
+                            <h4 class="font-semibold">Location</h4>
+                        </div>
+                        <p class="text-zinc-400">Independence Ave, Independence Layout, Enugu 400102</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 px-4 bg-zinc-950">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="title-font text-4xl sm:text-5xl font-bold mb-12 decorative-line text-center">
+                Our Menu
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Jollof Rice Special</h4>
+                        <span class="text-amber-500 font-bold">₦2,500</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Signature smoky jollof with chicken</p>
+                </div>
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Grilled Fish Platter</h4>
+                        <span class="text-amber-500 font-bold">₦4,500</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Fresh catfish with pepper sauce</p>
+                </div>
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Continental Breakfast</h4>
+                        <span class="text-amber-500 font-bold">₦3,000</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Full English breakfast</p>
+                </div>
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Pasta Carbonara</h4>
+                        <span class="text-amber-500 font-bold">₦3,500</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Creamy Italian pasta</p>
+                </div>
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Pepper Soup</h4>
+                        <span class="text-amber-500 font-bold">₦2,000</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Spicy goat meat soup</p>
+                </div>
+                <div class="menu-item p-6 rounded-lg bg-zinc-900/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-lg">Mixed Grill</h4>
+                        <span class="text-amber-500 font-bold">₦6,000</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Assorted grilled meats</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-4 bg-zinc-900">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="title-font text-4xl sm:text-5xl font-bold mb-12 decorative-line text-center">
+                Gallery
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+                <div class="overflow-hidden rounded-lg aspect-square bg-zinc-800">
+                    <img src="https://via.placeholder.com/400/1a1a1a/d4af37?text=Restaurant+Interior" 
+                         alt="Restaurant Interior" 
+                         class="gallery-img">
+                </div>
+                <div class="overflow-hidden rounded-lg aspect-square bg-zinc-800">
+                    <img src="https://via.placeholder.com/400/1a1a1a/d4af37?text=Signature+Dish" 
+                         alt="Signature Dish" 
+                         class="gallery-img">
+                </div>
+                <div class="overflow-hidden rounded-lg aspect-square bg-zinc-800">
+                    <img src="https://via.placeholder.com/400/1a1a1a/d4af37?text=Menu+Item" 
+                         alt="Menu Item" 
+                         class="gallery-img">
+                </div>
+                <div class="overflow-hidden rounded-lg aspect-square bg-zinc-800">
+                    <img src="https://via.placeholder.com/400/1a1a1a/d4af37?text=Dining+Area" 
+                         alt="Dining Area" 
+                         class="gallery-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-zinc-950">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="title-font text-4xl sm:text-5xl font-bold mb-8">
+                Get In Touch
+            </h3>
+            <p class="text-zinc-400 mb-12 max-w-2xl mx-auto">
+                Ready to experience exceptional cuisine? Book a table or place an order today.
+            </p>
+            
+            <div class="grid sm:grid-cols-3 gap-6 mb-12">
+                <a href="tel:09072539283" class="contact-card p-6 rounded-lg">
+                    <div class="text-amber-500 text-4xl mb-3">📞</div>
+                    <h4 class="font-semibold mb-2">Call Us</h4>
+                    <p class="text-zinc-400 text-sm">0907 253 9283</p>
+                </a>
+                <a href="https://wa.me/2349058150220?text=Hi! I'd like to make a reservation" 
+                   target="_blank" 
+                   class="contact-card p-6 rounded-lg">
+                    <div class="text-amber-500 text-4xl mb-3">💬</div>
+                    <h4 class="font-semibold mb-2">WhatsApp</h4>
+                    <p class="text-zinc-400 text-sm">Message us</p>
+                </a>
+                <a href="mailto:info@breatherestaurant.com" class="contact-card p-6 rounded-lg">
+                    <div class="text-amber-500 text-4xl mb-3">✉️</div>
+                    <h4 class="font-semibold mb-2">Email</h4>
+                    <p class="text-zinc-400 text-sm">info@breatherestaurant.com</p>
+                </a>
+            </div>
+
+            <a href="https://wa.me/2349058150220?text=Hi! I'd like to make a reservation"
+               target="_blank"
+               class="bg-amber-600 hover:bg-amber-700 text-zinc-950 font-bold px-12 py-4 rounded-lg transition-all inline-flex items-center gap-3 text-lg">
+                📱 Book a Table Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-800 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center text-zinc-500 text-sm">
+            <p>&copy; 2025 Breathe Restaurant. All rights reserved.</p>
+            <p class="mt-2">Independence Ave, Independence Layout, Enugu 400102</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2349058150220?text=Hi! I'd like to make a reservation"
+       target="_blank"
+       class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white text-3xl p-4 rounded-full shadow-lg transition-all hover:scale-110 z-50">
+        💬
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
